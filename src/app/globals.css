@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Intellia360 design tokens
+   Deep purple · royal violet · midnight blue · lavender · white · soft grey
+------------------------------------------------------------------- */
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-ink: #1b1238;          /* headings on light backgrounds */
+  --color-muted: #5d5878;        /* body copy on light backgrounds (AA on white & mist) */
+  --color-deep: #2a0f63;         /* deep purple */
+  --color-royal: #6a3cf0;        /* royal violet – primary accent */
+  --color-royal-dark: #5228d6;
+  --color-midnight: #0e1240;     /* midnight blue */
+  --color-lavender: #c9b8ff;
+  --color-lavender-soft: #ece6ff;
+  --color-mist: #f6f4fc;         /* soft grey-lavender section background */
+  --color-line: #e7e3f3;
+
+  --shadow-card: 0 1px 2px rgb(27 18 56 / 0.04), 0 12px 32px -12px rgb(42 15 99 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(27 18 56 / 0.05), 0 28px 56px -20px rgb(42 15 99 / 0.28);
+  --shadow-float: 0 30px 80px -24px rgb(14 18 64 / 0.55);
+
+  --animate-glow: glow 9s ease-in-out infinite alternate;
+
+  @keyframes glow {
+    0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.55; }
+    100% { transform: translate3d(2%, -3%, 0) scale(1.08); opacity: 0.8; }
+  }
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 88px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Visible, consistent keyboard focus everywhere */
+  :focus-visible {
+    outline: 2px solid var(--color-royal);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: #fff;
+  }
+
+  ::selection {
+    background: var(--color-lavender);
+    color: var(--color-deep);
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+
+  .section {
+    @apply py-20 sm:py-24 lg:py-28;
+  }
+
+  /* Hero & dark-section backgrounds */
+  .bg-hero {
+    background:
+      radial-gradient(55% 45% at 50% 38%, rgb(176 148 255 / 0.45), transparent 70%),
+      radial-gradient(40% 40% at 92% 85%, rgb(72 99 255 / 0.38), transparent 70%),
+      radial-gradient(35% 35% at 5% 15%, rgb(147 92 255 / 0.35), transparent 70%),
+      linear-gradient(165deg, #1a0947 0%, #33118a 42%, #5531d1 72%, #3b3fc8 100%);
+  }
+
+  .bg-deep {
+    background:
+      radial-gradient(50% 60% at 85% 0%, rgb(106 60 240 / 0.45), transparent 70%),
+      radial-gradient(40% 50% at 0% 100%, rgb(59 63 200 / 0.4), transparent 70%),
+      linear-gradient(180deg, #1c0b4d 0%, #120f45 100%);
+  }
+
+  .text-gradient-light {
+    background: linear-gradient(180deg, #ffffff 30%, #d9ccff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-royal;
+  }
+
+  .field {
+    @apply block w-full rounded-xl border border-line bg-white px-4 py-3 text-[15px] text-ink shadow-sm transition
+      placeholder:text-[#8a85a3] hover:border-[#cfc6ef] focus:border-royal focus:outline-none focus:ring-4 focus:ring-royal/15;
+  }
+
+  .field[aria-invalid="true"] {
+    @apply border-red-500 focus:border-red-500 focus:ring-red-500/15;
+  }
+
+  /* ---- Interactive practice (learn) area ---- */
+  .learn-card {
+    @apply rounded-3xl border border-line bg-white shadow-card;
+  }
+
+  /* Large, finger-friendly control used across the simulations & quiz */
+  .learn-btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl px-5 text-[15px] font-bold
+      transition-all active:scale-[0.98] focus-visible:outline-2 disabled:opacity-40 disabled:active:scale-100;
+  }
+}
